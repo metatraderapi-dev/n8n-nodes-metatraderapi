@@ -1,0 +1,65 @@
+{
+	"name": "n8n-nodes-metatraderapi",
+	"version": "0.1.0",
+	"description": "n8n nodes for metatraderapi.net: read and trade MT4/MT5 accounts over a hosted REST API",
+	"license": "MIT",
+	"homepage": "https://github.com/metatraderapi-dev/n8n-nodes-metatraderapi#readme",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"metatrader",
+		"mt4",
+		"mt5",
+		"trading",
+		"forex"
+	],
+	"author": {
+		"name": "metatraderapi.net",
+		"email": "support@metatraderapi.net"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/metatraderapi-dev/n8n-nodes-metatraderapi.git"
+	},
+	"bugs": {
+		"url": "https://github.com/metatraderapi-dev/n8n-nodes-metatraderapi/issues"
+	},
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "vitest run",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/MetaTraderApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/MetaTraderApi/MetaTraderApi.node.js",
+			"dist/nodes/MetaTraderApiTrigger/MetaTraderApiTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "^1.4.4",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2",
+		"vitest": "5.1.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
